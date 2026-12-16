@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 260" width="380" height="260" fill="none">
+  <defs>
+    <filter id="softShadow" x="-15%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#064E3B" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="kraftFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7CCA5"/>
+      <stop offset="100%" stop-color="#D4B283"/>
+    </linearGradient>
+    <linearGradient id="kraftSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C6A06E"/>
+      <stop offset="100%" stop-color="#B08957"/>
+    </linearGradient>
+    <linearGradient id="greenFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2E8B57"/>
+      <stop offset="100%" stop-color="#17613B"/>
+    </linearGradient>
+    <linearGradient id="greenSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#145433"/>
+      <stop offset="100%" stop-color="#0B3D2E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground soft contact ellipses -->
+  <ellipse cx="195" cy="236" rx="145" ry="12" fill="#064E3B" fill-opacity="0.08"/>
+  <ellipse cx="122" cy="238" rx="68" ry="8" fill="#064E3B" fill-opacity="0.10"/>
+
+  <!-- Botanical leaves on the right -->
+  <g transform="translate(278, 42)">
+    <path d="M18 188 C20 135, 28 85, 42 26" stroke="#4D8E52" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M24 148 C34 128, 52 114, 72 108 C65 130, 48 144, 24 148 Z" fill="#6BB364" fill-opacity="0.88"/>
+    <path d="M28 112 C42 88, 62 72, 82 66 C74 90, 56 106, 28 112 Z" fill="#59A354" fill-opacity="0.92"/>
+    <path d="M35 76 C44 50, 58 32, 74 20 C72 44, 58 66, 35 76 Z" fill="#77BE6E" fill-opacity="0.86"/>
+    <path d="M26 125 C12 106, -4 96, -16 94 C-8 112, 8 122, 26 125 Z" fill="#5DA858" fill-opacity="0.85"/>
+    <path d="M33 88 C20 66, 10 50, 4 36 C18 48, 28 66, 33 88 Z" fill="#74BC6B" fill-opacity="0.85"/>
+  </g>
+
+  <!-- Large Kraft Paper Shopping Bag -->
+  <g filter="url(#softShadow)">
+    <!-- Back handle -->
+    <path d="M192 68 C192 38, 242 38, 242 68" stroke="#9B7544" stroke-width="5.5" stroke-linecap="round"/>
+    <!-- Bag side gusset -->
+    <polygon points="274,64 304,76 300,224 270,234" fill="url(#kraftSide)"/>
+    <polygon points="274,64 304,76 287,138" fill="#B58E5B" fill-opacity="0.55"/>
+    <!-- Bag front face -->
+    <polygon points="154,68 274,64 270,234 150,230" fill="url(#kraftFront)"/>
+    <!-- Subtle top fold / rim -->
+    <line x1="154" y1="73" x2="274" y2="69" stroke="#C7A373" stroke-width="1.2"/>
+    <!-- Front handle -->
+    <path d="M186 72 C186 35, 242 35, 242 70" stroke="#B78F5A" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="186" cy="73" r="2.8" fill="#9E7744"/>
+    <circle cx="242" cy="71" r="2.8" fill="#9E7744"/>
+  </g>
+
+  <!-- Small Deep Forest Green Shopping Bag (foreground left) -->
+  <g filter="url(#softShadow)">
+    <!-- Back handle -->
+    <path d="M108 134 C108 110, 146 110, 146 134" stroke="#083224" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Side gusset -->
+    <polygon points="168,132 192,140 189,232 165,239" fill="url(#greenSide)"/>
+    <polygon points="168,132 192,140 179,184" fill="#082D21" fill-opacity="0.6"/>
+    <!-- Front face -->
+    <polygon points="84,135 168,132 165,239 81,236" fill="url(#greenFront)"/>
+    <!-- Top inner shadow -->
+    <line x1="84" y1="139" x2="168" y2="136" stroke="#10492B" stroke-width="1"/>
+    <!-- Front handle -->
+    <path d="M104 138 C104 108, 148 108, 148 136" stroke="#1E7246" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="104" cy="139" r="2.3" fill="#0B3D2E"/>
+    <circle cx="148" cy="137" r="2.3" fill="#0B3D2E"/>
+  </g>
+</svg>
