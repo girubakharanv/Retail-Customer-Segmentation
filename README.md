@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Retail Customer Segmentation
 
 **An unsupervised machine learning and interactive Streamlit web application for segmenting retail customers by demographic and spending behavior.**
@@ -277,3 +278,7 @@ The following extensions are **potential future improvements** and are not curre
 ## License
 
 No `LICENSE` file is currently specified in this repository. All project rights remain with the repository owner until an explicit open-source license is added.
+=======
+# Retail-Customer-Segmentation
+ML-Based Retail Customer Segmentation
+>>>>>>> 467418d7e2dd0b7c9bba2223860d800f82548210
