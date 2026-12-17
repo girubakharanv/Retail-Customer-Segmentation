@@ -284,12 +284,17 @@ def inject_global_styles() -> None:
         overflow: visible !important;
     }}
 
+    header[data-testid="stHeader"]:not(:has([data-testid="stExpandSidebarButton"])),
+    [data-testid="stToolbar"]:not(:has([data-testid="stExpandSidebarButton"])),
+    [data-testid="stToolbar"] > div > div:not(:has([data-testid="stExpandSidebarButton"])),
     [data-testid="stToolbar"] [data-testid="stLogo"],
     [data-testid="stHeaderLogo"],
     [data-testid="stHeaderActionElements"],
     [data-testid="stToolbarActions"],
     .stToolbarActions,
     [data-testid="stToolbarActionButton"],
+    [data-testid="stToolbarActionButtonIcon"],
+    [data-testid="stToolbarActionButtonLabel"],
     [data-testid="stDecoration"],
     [data-testid="stStatusWidget"],
     [data-testid="stMainMenu"],
@@ -297,6 +302,23 @@ def inject_global_styles() -> None:
     #MainMenu,
     footer {{
         display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }}
+
+    /* Hide the fullscreen / image-viewing toolbar button on st.image blocks */
+    [data-testid="stImage"] [data-testid="stElementToolbar"],
+    [data-testid="stFullScreenFrame"]:has([data-testid="stImage"]) [data-testid="stElementToolbar"],
+    [data-testid="stElementContainer"]:has([data-testid="stImage"]) [data-testid="stElementToolbar"],
+    [data-testid="stImage"] button[aria-label="Fullscreen"],
+    [data-testid="stFullScreenFrame"]:has([data-testid="stImage"]) button[aria-label="Fullscreen"],
+    [data-testid="stImage"] button[title="View fullscreen"],
+    [data-testid="StyledFullScreenButton"] {{
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
     }}
 
     [data-testid="stMainBlockContainer"] {{
