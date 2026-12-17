@@ -285,7 +285,11 @@ def inject_global_styles() -> None:
     }}
 
     [data-testid="stToolbar"] [data-testid="stLogo"],
+    [data-testid="stHeaderLogo"],
     [data-testid="stHeaderActionElements"],
+    [data-testid="stToolbarActions"],
+    .stToolbarActions,
+    [data-testid="stToolbarActionButton"],
     [data-testid="stDecoration"],
     [data-testid="stStatusWidget"],
     [data-testid="stMainMenu"],
