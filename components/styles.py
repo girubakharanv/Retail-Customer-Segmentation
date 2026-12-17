@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 import urllib.parse
 import streamlit as st
+
+_ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
 
 
 # Palette constants
@@ -42,6 +45,8 @@ _HERO_WAVE_SVG = _svg_data_uri(
     </svg>
     """
 )
+
+_HERO_BAGS_SVG = _svg_data_uri((_ASSETS_DIR / "hero_bags.svg").read_text(encoding="utf-8"))
 
 _RESULT_WAVE_BAG_SVG = _svg_data_uri(
     """
@@ -265,12 +270,14 @@ def inject_global_styles() -> None:
         background-color: {WARM_IVORY} !important;
     }}
 
-    /* Keep stHeader & stToolbar transparent/zero-height so stExpandSidebarButton stays rendered */
+    /* Keep stHeader & stToolbar transparent/zero-height and clipped so stExpandSidebarButton
+       (position: fixed) stays visible while no header/toolbar items can leak below y=0 */
     header[data-testid="stHeader"] {{
         background: transparent !important;
         height: 0 !important;
         min-height: 0 !important;
-        overflow: visible !important;
+        max-height: 0 !important;
+        overflow: hidden !important;
         z-index: 999990 !important;
     }}
 
@@ -278,15 +285,13 @@ def inject_global_styles() -> None:
         background: transparent !important;
         height: 0 !important;
         min-height: 0 !important;
+        max-height: 0 !important;
         padding: 0 !important;
         margin: 0 !important;
         border: none !important;
-        overflow: visible !important;
+        overflow: hidden !important;
     }}
 
-    header[data-testid="stHeader"]:not(:has([data-testid="stExpandSidebarButton"])),
-    [data-testid="stToolbar"]:not(:has([data-testid="stExpandSidebarButton"])),
-    [data-testid="stToolbar"] > div > div:not(:has([data-testid="stExpandSidebarButton"])),
     [data-testid="stToolbar"] [data-testid="stLogo"],
     [data-testid="stHeaderLogo"],
     [data-testid="stHeaderActionElements"],
@@ -307,14 +312,28 @@ def inject_global_styles() -> None:
         pointer-events: none !important;
     }}
 
+    header[data-testid="stHeader"]:not(:has([data-testid="stExpandSidebarButton"])),
+    [data-testid="stToolbar"]:not(:has([data-testid="stExpandSidebarButton"])),
+    [data-testid="stToolbar"] > div > div:not(:has([data-testid="stExpandSidebarButton"])) {{
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }}
+
     /* Hide the fullscreen / image-viewing toolbar button on st.image blocks */
     [data-testid="stImage"] [data-testid="stElementToolbar"],
-    [data-testid="stFullScreenFrame"]:has([data-testid="stImage"]) [data-testid="stElementToolbar"],
-    [data-testid="stElementContainer"]:has([data-testid="stImage"]) [data-testid="stElementToolbar"],
     [data-testid="stImage"] button[aria-label="Fullscreen"],
-    [data-testid="stFullScreenFrame"]:has([data-testid="stImage"]) button[aria-label="Fullscreen"],
     [data-testid="stImage"] button[title="View fullscreen"],
     [data-testid="StyledFullScreenButton"] {{
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }}
+
+    [data-testid="stFullScreenFrame"]:has([data-testid="stImage"]) [data-testid="stElementToolbar"],
+    [data-testid="stElementContainer"]:has([data-testid="stImage"]) [data-testid="stElementToolbar"] {{
         display: none !important;
         visibility: hidden !important;
         opacity: 0 !important;
@@ -713,6 +732,15 @@ def inject_global_styles() -> None:
         max-width: 530px;
         margin: 0 0 1.45rem 0;
         font-weight: 400;
+    }}
+
+    .hero-bags-illustration {{
+        width: 100%;
+        aspect-ratio: 380 / 260;
+        background-image: {_HERO_BAGS_SVG};
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
     }}
 
     /* Prominent Green Buttons */

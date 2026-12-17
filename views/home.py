@@ -2,13 +2,9 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 import streamlit as st
 
 from components.layout import render_feature_card, render_top_header
-
-
-ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
 
 
 def render_home_page() -> None:
@@ -45,9 +41,9 @@ def render_home_page() -> None:
                 st.switch_page("views/predict.py")
 
         with col_right:
-            hero_img = ASSETS_DIR / "hero_bags.svg"
-            if hero_img.exists():
-                st.image(str(hero_img), width="stretch")
+            st.html(
+                '<div class="hero-bags-illustration" role="img" aria-label="Retail shopping bags illustration"></div>'
+            )
 
     # Feature Cards Row
     card_col_1, card_col_2, card_col_3 = st.columns(3, gap="medium")
